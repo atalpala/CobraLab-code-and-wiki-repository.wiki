@@ -24,6 +24,7 @@ Goal: develop an automated pipeline that uses machine learning algorithms to obt
 
 # Information for step 1
 http://schizconnect.org/
+
 SchizConnect: Large-Scale Schizophrenia Neuroimaging Data Mediation & Federation
 
 Schizconnect data info:
@@ -49,17 +50,14 @@ Query results:
     * fBIRNPhaseII__0010: 116 imaging results and 2 assessments from 25 subjects
     * MCICShare: 454 imaging results and 2 assessments from 146 subjects
     * NUSDAST: 895 imaging results and 2 assessments from 284 subjects
-[[/images/T1_5.png|ALT T15]]
 
 * T3+NC_SZ+SAPS_SANS_XC: 
     * NMorphCH: 193 imaging results and 2 assessments from 90 subjects
     * MCICShare: 116 imaging results and 2 assessments from 58 subjects
     * fBIRNPhaseII__0010: 407 imaging results and 2 assessments from 63 subjects
-[[/images/T3.png|ALT T3]]
 
 * T4+NC_SZ+SAPS_SANS_XC: 
     * fBIRNPhaseII__0010: 48 imaging results and 2 assessments from 15 subjects
-[[/images/T4.png|ALT T4]]
 
 Location of downloaded data:
 /data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/
@@ -68,7 +66,62 @@ Location of downloaded data:
 All information pertaining to converting MRIs to MINC file format and QC-ing scans is available here:
 https://github.com/CobraLab/documentation/wiki/QC-and-fix-MRIs-converted-from-other-formats
 
+fBIRN:
+* raw data, imaging information, and demographic information location:
+/data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/T1_5/fBIRN/
+/data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/T3/fBIRN/
+/data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/T4/fBIRN/
+
+* useful scripts for conversion to .mnc format and fixing orientation:
+Two scripts for each site are located in the folder:
+
+/data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/fBIRN
+
+For example, site 13 will have the scripts: _fix-site-13.sh_ and _loop_13.sh_ . 
+
+The following command can be used to run the script:
+
+```./loop_13.sh 13```
+
+Each scan was also cleaned, centered and registered to MNI space:
+
+```MNIMODEL=/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc```
+
+```MNI_MASK=/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c_mask.mnc```
+
+```clean_and_center_minc.pl t1.mnc t1_cNc.mnc```
+
+```bestlinreg_g -nmi -lsq12 -target_mask $MNI_MASK t1_cNc.mnc $MNIMODEL t1_cNc_reg.xfm t1_cNc_reg.mnc```
+
+* final .mnc file locations: 
+
+/data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/fBIRN/T1_5_take2_fixed
+
+/data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/fBIRN/T3_take2_fixed
+
+/data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/fBIRN/T4_take2_fixed
+
+NMorph:
+* raw data, imaging information, and demographic information location:
+/data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/T3/NMorph/
+* useful scripts for conversion to .mnc format:
+* final .mnc file locations:
+
+NUSDAST:
+* raw data, imaging information, and demographic information location:
+/data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/T1_5/NUSDAST
+* useful scripts for conversion to .mnc format and fixing orientation:
+* final .mnc file locations: 
+
+Location of .mnc T1 scans:
+* NUSDAST: /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/NUSDAST/T1_5
+* fBIRN: 
+* NMorph: 
+
 For NUSDAST data, there were multiple, 2-4 acquisitions of MPRAGE for averaging. 
+* averaged using antsRegistration-coregister-average-withN4.sh from minc-toolkit
+
+`antsRegistration-coregister-average-withN4.sh average.mnc MPRAGE-1.mnc MPRAGE-2.mnc MPRAGE-3.mnc`
 
 # Information for step 4:
 
