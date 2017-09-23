@@ -60,3 +60,19 @@ Query results:
 * T4+NC_SZ+SAPS_SANS_XC: 
     * fBIRNPhaseII__0010: 48 imaging results and 2 assessments from 15 subjects
 [[/images/T4.png|ALT T4]]
+
+Location of downloaded data:
+/data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/
+
+# Information for step 2 & 3:
+All information pertaining to converting MRIs to MINC file format and QC-ing scans is available here:
+https://github.com/CobraLab/documentation/wiki/QC-and-fix-MRIs-converted-from-other-formats
+
+For NUSDAST data, there were multiple, 2-4 acquisitions of MPRAGE for averaging. 
+
+# Information for step 4:
+
+# Information for step 6:
+module load PyQC
+PyQC.py {files}
+
