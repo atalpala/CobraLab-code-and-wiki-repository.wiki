@@ -50,4 +50,8 @@ Query results:
     * MCICShare: 454 imaging results and 2 assessments from 146 subjects
     * NUSDAST: 895 imaging results and 2 assessments from 284 subjects
 
-[[/images/T1_5.png|ALT TEXT]]
+[[/images/T1_5.png|ALT T15]]
+
+[[/images/T3.png|ALT T3]]
+
+[[/images/T4.png|ALT T4]]
