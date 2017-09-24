@@ -245,5 +245,7 @@ NUSDAST:
 
     /data/chamal/projects/atalpala/stats/stats_try.R
 
+    Fig. 2
 
+    [[/images/stats.png|ALT figure2]]
 
