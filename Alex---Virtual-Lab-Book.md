@@ -73,10 +73,12 @@ fBIRN:
 /data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/T4/fBIRN/
 
 * useful scripts for conversion to .mnc format and fixing orientation:
+
     A useful script for converting all fBIRN Nifti files to MINC file format: 
     /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/fBIRN/convertfBIRN.sh 
 
     To run the script:
+
     ```./convertfBIRN.sh```
 
     This dataset had the most orientation problems, and each site required a different set of fixes. Two scripts were written for each site to fix any orientation issues, a ```fix-site-site#.sh``` and a ```loop_site#.sh```. For example, site 13 will have the scripts: _fix-site-13.sh_ and _loop_13.sh_ . All of the scripts are located in the following folder:
