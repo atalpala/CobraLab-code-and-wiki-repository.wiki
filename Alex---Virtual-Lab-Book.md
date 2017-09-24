@@ -121,23 +121,26 @@ NMorph:
 * raw data, imaging information, and demographic information location:
     /data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/T3/NMorph/
 * useful scripts for conversion to .mnc format:
-* final .mnc file locations:
+    A useful script for converting all NMorph Dicom files to MINC file format: 
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/NMorph/convertNMorph.sh
+* final .mnc file locations: 
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/NMorph/T3/DICOM
+* some subjects had MRIs in Analyze file formats and were converted manually to Minc and stored here:
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/NMorph/T3/Missing_converted_from_ANA
 
 NUSDAST:
 * raw data, imaging information, and demographic information location:
-/data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/T1_5/NUSDAST
-* useful scripts for conversion to .mnc format and fixing orientation:
+    /data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/T1_5/NUSDAST
+* useful scripts for conversion to .mnc format:
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/NUSDAST/FLASHconvert.sh
+* For NUSDAST data, there were multiple, 2-4 acquisitions of MPRAGE for averaging. 
+    averaged using antsRegistration-coregister-average-withN4.sh from minc-toolkit
+
+    ```antsRegistration-coregister-average-withN4.sh average.mnc MPRAGE-1.mnc MPRAGE-2.mnc MPRAGE-3.mnc```
 * final .mnc file locations: 
-
-Location of .mnc T1 scans:
-* NUSDAST: /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/NUSDAST/T1_5
-* fBIRN: 
-* NMorph: 
-
-For NUSDAST data, there were multiple, 2-4 acquisitions of MPRAGE for averaging. 
-* averaged using antsRegistration-coregister-average-withN4.sh from minc-toolkit
-
-`antsRegistration-coregister-average-withN4.sh average.mnc MPRAGE-1.mnc MPRAGE-2.mnc MPRAGE-3.mnc`
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/NUSDAST/T1_5/FLASH
+  
+  /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/NUSDAST/T1_5/MPR
 
 # Information for step 4:
 
