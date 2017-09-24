@@ -145,8 +145,28 @@ NUSDAST:
   /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/NUSDAST/T1_5/MPR
 
 # Information for step 4:
+* bpipe ran according to the protocol described here: https://github.com/CobraLab/minc-bpipe-library
+* fBIRN inputs and outputs:
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/fBIRN/T1_5/input_fixed/
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/fBIRN/T1_5/output_fixed/
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/fBIRN/T3/input_fixed/
+  
+  /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/fBIRN/T3/output_fixed
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/fBIRN/T4/input_fixed/
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/fBIRN/T4/output_fixed/
+* NMorph inputs and outputs:
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/NMorph/3T/missing_input/
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/NMorph/3T/missing_output/
+* NUSDAST inputs and outputs:
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/NUSDAST/T1_5/input_averages/
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/NUSDAST/T1_5/output_averages/
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/NUSDAST/T1_5/FLASH/input/
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/NUSDAST/T1_5/FLASH/output/
 
 # Information for step 6:
+* CIVET ran according to the protocol described here: https://github.com/CobraLab/documentation/wiki/Cortical-Thickness-&-Surface-Analysis-with-CIVET
+* fBIRN inputs and outputs:
+
 module load PyQC
 PyQC.py {files}
 
