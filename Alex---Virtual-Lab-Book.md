@@ -73,7 +73,13 @@ fBIRN:
 /data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/T4/fBIRN/
 
 * useful scripts for conversion to .mnc format and fixing orientation:
-This dataset had the most orientation problems, and each site required a different set of fixes. Two scripts were written for each site to fix any orientation issues, a ```fix-site-site#.sh``` and a ```loop_site#.sh```. For example, site 13 will have the scripts: _fix-site-13.sh_ and _loop_13.sh_ . All of the scripts are located in the following folder:
+    A useful script for converting all fBIRN Nifti files to MINC file format: 
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/fBIRN/convertfBIRN.sh 
+
+    To run the script:
+    ```./convertfBIRN.sh```
+
+    This dataset had the most orientation problems, and each site required a different set of fixes. Two scripts were written for each site to fix any orientation issues, a ```fix-site-site#.sh``` and a ```loop_site#.sh```. For example, site 13 will have the scripts: _fix-site-13.sh_ and _loop_13.sh_ . All of the scripts are located in the following folder:
 
     /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/fBIRN
 
@@ -83,33 +89,37 @@ This dataset had the most orientation problems, and each site required a differe
 
     Each scan was also cleaned and centered prior to being ran through the bpipe pipeline. More information can be found in https://github.com/CobraLab/documentation/wiki/QC-and-fix-MRIs-converted-from-other-formats, but the generic set of commands is as follows: 
 
-```MNIMODEL=/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc```
+    ```MNIMODEL=/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc```
 
-```MNI_MASK=/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c_mask.mnc```
+  
+  ```MNI_MASK=/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c_mask.mnc```
 
-```clean_and_center_minc.pl t1.mnc t1_cNc.mnc```
+    ```clean_and_center_minc.pl t1.mnc t1_cNc.mnc```
 
-To perform a thorough comparison, and ensure that all of the changes are correct, each MRI was also registered MNI space and compared to the atlas. This was done using the bestlinreg command.
+    To perform a thorough comparison, and ensure that all of the changes are correct, each MRI was also registered MNI space and compared to the atlas. This was done using the bestlinreg command.
 
-The form of the command is:
+    The form of the command is:
 
-```bestlinreg_g -nmi -lsq12 -target_mask $MNI_MASK t1_cNc.mnc $MNIMODEL t1_cNc_reg.xfm t1_cNc_reg.mnc```
+    ```bestlinreg_g -nmi -lsq12 -target_mask $MNI_MASK t1_cNc.mnc $MNIMODEL t1_cNc_reg.xfm t1_cNc_reg.mnc```
 
-Each MRI is checked against the atlas using:
+    Each MRI is checked against the atlas using:
 
-```register t1_cNc_reg.mnc $MNIMODEL```
+    ```register t1_cNc_reg.mnc $MNIMODEL```
 
 * final .mnc file locations: 
 
-/data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/fBIRN/T1_5_take2_fixed
+  
+  /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/fBIRN/T1_5_take2_fixed
 
-/data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/fBIRN/T3_take2_fixed
+  
+  /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/fBIRN/T3_take2_fixed
 
-/data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/fBIRN/T4_take2_fixed
+  
+  /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/fBIRN/T4_take2_fixed
 
 NMorph:
 * raw data, imaging information, and demographic information location:
-/data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/T3/NMorph/
+    /data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/T3/NMorph/
 * useful scripts for conversion to .mnc format:
 * final .mnc file locations:
 
