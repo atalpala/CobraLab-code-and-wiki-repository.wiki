@@ -8,9 +8,10 @@ Goal: develop an automated pipeline that uses machine learning algorithms to obt
 1. Preprocessing T1 scans: bpipe
 1. Compute cortical surface and thickness maps from T1 images: CIVET
 1. QC CIVET outputs
-1. Cluster SAPS/SANS clinical information
-1. Perform cluster stability analysis
 1. Synchronize clinical and anatomical information
+1. Cluster SAPS/SANS clinical information
+1. Compute statistical differences across groups
+1. Perform cluster stability analysis
 1. Supervised learning
     1. Feature engineering
         1. normalization
@@ -190,20 +191,41 @@ NUSDAST:
     /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NUSDAST/FLASH/output/verify/FLASH_SZ_AT_QC
 
     QC performed using:
+
     ```module load PyQC```
+
     ```PyQC.py {files}```
 
 * Average Thickness and Surface Area from AAL atlas was also computed for each dataset using the protocol described here: https://github.com/CobraLab/documentation/wiki/Cortical-Thickness-&-Surface-Analysis-with-CIVET
+
     fBIRN:
   
   /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/fBIRN/T1_5/fixed/fBIRN_T1_5_AAL.csv
   
   /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/fBIRN/T3/fixed/fBIRN_T3_AAL.csv
+
     NMorph:
   
   /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NMorph/3T/input_fixed_naming/NMorph_AAL.csv
+
     NUSDAST averages & FLASH:
   
   /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NUSDAST/averages/AAL_script_outputfile.csv
   
   /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NUSDAST/FLASH/AAL_values.csv
+
+# Information for step 8: Synchronize clinical and anatomical information
+* The following python code can be used to import SAPS/SANS data, demographic information, AAL atlas thickness information, and QC information for each subject and place it in one spreadsheet:
+    /data/chamal/projects/atalpala/python/data_organization/NUSDAST_fBIRN_NMorph_data_organization.ipynb
+
+    The following steps can be used to open this Jupyter Notebook:
+
+    In the terminal, navigate to the folder: /data/chamal/projects/atalpala/python/data_organization/
+
+    ```module load anaconda/4.3.0-python2.7```
+
+    ```jupyter notebook --ip=127.0.0.1```
+
+    Open the file entitled: NUSDAST_fBIRN_NMorph_data_organization.ipynb
+
+# Information for step 9: Cluster SAPS/SANS clinical information
