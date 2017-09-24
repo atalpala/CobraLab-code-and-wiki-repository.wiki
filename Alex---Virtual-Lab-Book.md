@@ -22,7 +22,7 @@ Goal: develop an automated pipeline that uses machine learning algorithms to obt
 1. Inter and intra- group demographic analysis
 1. Explore differences between subjects classified correctly and those classified incorrectly
 
-# Information for step 1
+# Information for step 1: Download data from schizconnect website
 http://schizconnect.org/
 
 SchizConnect: Large-Scale Schizophrenia Neuroimaging Data Mediation & Federation
@@ -62,7 +62,7 @@ Query results:
 Location of downloaded data:
 /data/chamal/projects/atalpala/raw_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/
 
-# Information for step 2 & 3:
+# Information for step 2 & 3: Check scan quality & Fix alignment issues
 All information pertaining to converting MRIs to MINC file format and QC-ing scans is available here:
 https://github.com/CobraLab/documentation/wiki/QC-and-fix-MRIs-converted-from-other-formats
 
@@ -144,7 +144,7 @@ NUSDAST:
   
   /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/changeToMinc/NUSDAST/T1_5/MPR
 
-# Information for step 4:
+# Information for step 4: Preprocessing T1 scans: bpipe
 * bpipe ran according to the protocol described here: https://github.com/CobraLab/minc-bpipe-library
 * fBIRN inputs and outputs:
     /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/fBIRN/T1_5/input_fixed/
@@ -163,10 +163,47 @@ NUSDAST:
     /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/NUSDAST/T1_5/FLASH/input/
     /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/bpipe_processed/NUSDAST/T1_5/FLASH/output/
 
-# Information for step 6:
+# Information for step 6 & 7: Compute cortical surface and thickness maps from T1 images: CIVET & QC CIVET outputs
 * CIVET ran according to the protocol described here: https://github.com/CobraLab/documentation/wiki/Cortical-Thickness-&-Surface-Analysis-with-CIVET
-* fBIRN inputs and outputs:
+* fBIRN inputs, outputs, and QC files:
+  
+  /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/fBIRN/T1_5/fixed/input
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/fBIRN/T1_5/fixed/output
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/fBIRN/T1_5/fixed/QC/T1_5_fBIRN_QC_AT
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/fBIRN/T3/fixed/input
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/fBIRN/T3/fixed/output
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/fBIRN/T3/fixed/QC/T3_fBIRN_QC_AT
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/fBIRN/T4/fixed/input
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/fBIRN/T4/fixed/output
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/fBIRN/T4/fixed/QC/T4_fBIRN_QC_AT
+* NMorph inputs, outputs, and QC files:
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NMorph/3T/input_fixed_naming/input
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NMorph/3T/input_fixed_naming/output
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NMorph/3T/input_fixed_naming/output/verify/NMorph_QC_AT
+* NUSDAST inputs, outputs, and QC files:
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NUSDAST/averages/input
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NUSDAST/averages/output
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NUSDAST/averages/output/verify/NUSDAST_QC_AT
+  
+  /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NUSDAST/FLASH/input
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NUSDAST/FLASH/output
+    /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NUSDAST/FLASH/output/verify/FLASH_SZ_AT_QC
 
-module load PyQC
-PyQC.py {files}
+    QC performed using:
+    ```module load PyQC```
+    ```PyQC.py {files}```
 
+* Average Thickness and Surface Area from AAL atlas was also computed for each dataset using the protocol described here: https://github.com/CobraLab/documentation/wiki/Cortical-Thickness-&-Surface-Analysis-with-CIVET
+    fBIRN:
+  
+  /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/fBIRN/T1_5/fixed/fBIRN_T1_5_AAL.csv
+  
+  /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/fBIRN/T3/fixed/fBIRN_T3_AAL.csv
+    NMorph:
+  
+  /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NMorph/3T/input_fixed_naming/NMorph_AAL.csv
+    NUSDAST averages & FLASH:
+  
+  /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NUSDAST/averages/AAL_script_outputfile.csv
+  
+  /data/chamal/projects/atalpala/processed_data/from_Schizconnect_T1_NC_SZ_SAPS_SANS_XC/CIVET/NUSDAST/FLASH/AAL_values.csv
