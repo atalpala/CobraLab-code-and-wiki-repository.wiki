@@ -231,6 +231,9 @@ NUSDAST:
 # Information for step 9: Cluster SAPS/SANS clinical information
 * Data driven unsupervised clustering (hierarchical clustering) was performed on SAPS/SANS data to identify subgroups of clinical presentation. The dendrogram in Figure 1 is produced by iteratively clustering together subjects based on similarity between their SAPS/SANS symptom scored. Correlation is used as the index to define similarity and average linkage is the clustering metric. If we draw a horizontal line across the dendrogram, depending on the vertical position, we cut the tree at different number of clusters. 
 
+Fig. 1
+[[/images/dendrogram.png|ALT figure1]]
+
     The code that is used to produce this dendrogram is located here:
     /data/chamal/projects/atalpala/python/dendrogram/Dendrogram.ipynb
 
